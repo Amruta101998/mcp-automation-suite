@@ -1,0 +1,48 @@
+{
+  "name": "mcp-automation-suite",
+  "version": "1.0.0",
+  "description": "Automated testing for Bito AI Architect MCP setup, extraction, and indexing workflows",
+  "author": "Amruta Hulagur",
+  "license": "MIT",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:setup": "playwright test tests/mcp-setup.spec.js",
+    "test:extraction": "playwright test tests/tar-extraction.spec.js",
+    "test:index": "playwright test tests/index-management.spec.js",
+    "test:errors": "playwright test tests/error-handling.spec.js",
+    "test:performance": "playwright test tests/performance.spec.js",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright test && playwright show-report",
+    "test:ui": "playwright test --ui",
+    "test:watch": "playwright test --watch",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "eslint": "^8.55.0",
+    "prettier": "^3.1.1"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "tar": "^6.2.0",
+    "crypto": "^1.0.1",
+    "fs-extra": "^11.2.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "keywords": [
+    "automation",
+    "testing",
+    "mcp",
+    "playwright",
+    "qa",
+    "infrastructure",
+    "bito",
+    "ai-architect"
+  ]
+}

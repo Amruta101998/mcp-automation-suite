@@ -1,0 +1,44 @@
+{
+  "servers": [
+    {
+      "name": "primary-mcp",
+      "type": "http",
+      "host": "localhost",
+      "port": 8000,
+      "timeout": 30000,
+      "retryAttempts": 3,
+      "retryDelay": 1000
+    },
+    {
+      "name": "secondary-mcp",
+      "type": "http",
+      "host": "localhost",
+      "port": 8001,
+      "timeout": 30000,
+      "retryAttempts": 3,
+      "retryDelay": 1000
+    }
+  ],
+  "extraction": {
+    "destination": "/tmp/mcp-extracted",
+    "validateChecksum": true,
+    "maxRetries": 3,
+    "timeout": 60000,
+    "supportedFormats": ["tar", "tar.gz", "tgz"]
+  },
+  "indexing": {
+    "strategy": "incremental",
+    "updateInterval": 3600,
+    "batchSize": 1000,
+    "timeout": 120000,
+    "validateIntegrity": true
+  },
+  "performance": {
+    "benchmarks": {
+      "mcpSetup": 5000,
+      "tarExtraction": 10000,
+      "indexBuild": 15000,
+      "indexQuery": 500
+    }
+  }
+}
